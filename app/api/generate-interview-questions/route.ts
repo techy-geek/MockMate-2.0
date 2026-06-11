@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
                 if (!Array.isArray(parsedQuestions) || parsedQuestions.length === 0 || !parsedQuestions[0].question) {
                     // Try one more deep search if it's completely malformed
                     const deepMatch = responseText.match(/\[\s*\{\s*"question"/i);
-                    if (deepMatch) {
+                    if (deepMatch && deepMatch.index !== undefined) {
                         const justArrayMatch = responseText.substring(deepMatch.index).match(/\[[\s\S]*?\]/);
                         if (justArrayMatch) {
                             parsedQuestions = JSON.parse(justArrayMatch[0]);
